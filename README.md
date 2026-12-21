@@ -95,7 +95,7 @@ Com `corresponsaveis = TRUE`, vêm também as pessoas e empresas que a PGFN resp
 | `fgts` | FGTS | 20 MB | uns 5 segundos |
 
 - Sem `pasta`, os arquivos ficam na pasta temporária do R e são apagados quando o R fecha; na mesma sessão, não baixa de novo.
-- Cada trimestre é uma foto das dívidas daquele momento (pode ter até 3 meses de atraso). Para o dia de hoje: site [Dívida Aberta](https://www.dividaaberta.pgfn.gov.br).
+- A PGFN publica um arquivo novo a cada 3 meses, e cada um é uma foto das dívidas daquele momento. Uma dívida paga ou parcelada continua aparecendo até sair o próximo arquivo (pode levar até 3 meses para sumir), e uma dívida nova só aparece no próximo. Para a situação do dia: site [Dívida Aberta](https://www.dividaaberta.pgfn.gov.br).
 - A dívida costuma estar no CNPJ da matriz: por padrão (`pela_raiz = TRUE`) a busca pega matriz e filiais.
 
 ## De onde vêm os dados

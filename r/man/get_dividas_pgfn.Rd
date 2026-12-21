@@ -64,9 +64,13 @@ previdenciário, 80 MB; o FGTS, 20 MB. Ler o SIDA leva alguns minutos.
 \item \strong{Onde ficam:} sem \code{pasta}, na pasta temporária do R, apagada quando o R
 fecha (na mesma sessão, não baixa de novo). Com \code{pasta}, ficam lá e não são
 baixados de novo nas próximas sessões.
-\item \strong{De quando é:} cada trimestre é uma foto das dívidas daquele momento; o
-mais recente pode ter até três meses de atraso. Para o dia de hoje, o site
-Dívida Aberta da PGFN (\url{https://www.dividaaberta.pgfn.gov.br}).
+\item \strong{De quando é:} a PGFN publica um arquivo novo a cada três meses, e cada
+um é uma foto das dívidas daquele momento. Não é a situação de hoje.
+\item \strong{Dívida paga ou parcelada} continua aparecendo até sair o próximo
+arquivo: pode levar até três meses para sumir (ou para a \code{situacao} mudar).
+Do mesmo jeito, uma dívida inscrita depois da foto só aparece no próximo.
+Para a situação do dia, o site Dívida Aberta da PGFN
+(\url{https://www.dividaaberta.pgfn.gov.br}).
 \item \strong{Matriz e filiais:} a dívida é da empresa, e costuma estar no CNPJ da
 matriz. Por isso, com \code{pela_raiz = TRUE}, a busca pega todos os CNPJs com
 os mesmos 8 primeiros caracteres; a coluna \code{cnpj} diz qual deles deve.
