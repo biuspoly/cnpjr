@@ -85,6 +85,38 @@ cnpj_formatar = function(cnpjs) {
   vapply(cnpjs, um_cnpj_formatado, character(1), USE.NAMES = FALSE)
 }
 
+#' Gera CNPJs falsos, para teste
+#'
+#' CNPJs com os dígitos verificadores certos, para testar um sistema, uma
+#' planilha ou um formulário. São de matriz (`0001` depois da raiz) e vêm sem
+#' pontuação (para pontuar, [cnpj_formatar()]).
+#'
+#' Um CNPJ gerado pode, por acaso, ser o de uma empresa de verdade: não use em
+#' nada que vá para fora. Para repetir os mesmos CNPJs, chame `set.seed()` antes.
+#'
+#' @param quantidade Quantos CNPJs gerar.
+#' @param alfanumerico `TRUE`: a raiz (os 8 primeiros caracteres) com letras e
+#'   números, como o CNPJ que a Receita dá desde julho de 2026. Padrão: `FALSE`
+#'   (só números).
+#' @return Texto, um CNPJ para cada `quantidade`.
+#' @examples
+#' cnpj_gerar(3)
+#' cnpj_formatar(cnpj_gerar(alfanumerico = TRUE))
+#' @export
+cnpj_gerar = function(quantidade = 1, alfanumerico = FALSE) {
+  if (alfanumerico) {
+    caracteres = c(0:9, LETTERS)
+  } else {
+    caracteres = 0:9
+  }
+  gerados = character(quantidade)
+  for (posicao in seq_len(quantidade)) {
+    raiz = paste(sample(caracteres, 8, replace = TRUE), collapse = "")
+    gerados[posicao] = completar_digitos(paste0(raiz, "0001"))
+  }
+  gerados
+}
+
 # Os 12 primeiros caracteres mais os 2 dígitos certos (uso interno e nos testes).
 completar_digitos = function(base) {
   limpo = substr(cnpj_limpo(base), 1, 12)

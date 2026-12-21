@@ -1,9 +1,9 @@
 Package: empresasbr
 Title: Tudo o Que Se Acha de Graca pelo CNPJ
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: person("Marlon", "Amaral", email = "marlonsouzapro@outlook.com", role = c("aut", "cre"))
-Description: Confere e formata o CNPJ (Cadastro Nacional da Pessoa Juridica),
-    inclusive o alfanumerico com letras, e reune numa consulta so o cadastro
+Description: Confere, formata e gera (para teste) o CNPJ (Cadastro Nacional da
+    Pessoa Juridica), inclusive o alfanumerico com letras, e reune numa consulta so o cadastro
     da Receita Federal (dados abertos do CNPJ, pelas APIs publicas do 'Minha
     Receita' <https://minhareceita.org> e do 'OpenCNPJ' <https://opencnpj.org>),
     os socios, as atividades, as inscricoes estaduais (pelo 'CNPJ.ws'

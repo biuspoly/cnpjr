@@ -2,6 +2,7 @@
 
 S3method(print,empresasbr_empresa)
 export(cnpj_formatar)
+export(cnpj_gerar)
 export(cnpj_valido)
 export(empresa)
 export(get_dividas_pgfn)

@@ -1,3 +1,10 @@
+# empresasbr 0.2.0
+
+* `cnpj_gerar()`: CNPJs falsos, com os dígitos verificadores certos, para
+  teste (só números ou, com `alfanumerico = TRUE`, com letras na raiz).
+* A ajuda de `get_dividas_pgfn()` deixa claro que uma dívida paga pode levar
+  até três meses para sumir do arquivo da PGFN.
+
 # empresasbr 0.1.0
 
 Primeira versão (R e Python, com os mesmos casos de teste).

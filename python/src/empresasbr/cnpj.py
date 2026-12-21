@@ -8,6 +8,7 @@ conta é a mesma de sempre, com cada caractere valendo o código ASCII menos 48
 
 from __future__ import annotations
 
+import random
 import re
 
 PESOS_DO_PRIMEIRO_DIGITO = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
@@ -64,6 +65,30 @@ def cnpj_formatar(cnpjs: str | list[str]) -> str | None | list[str | None]:
     if isinstance(cnpjs, str) or cnpjs is None:
         return _um_cnpj_formatado(cnpjs)
     return [_um_cnpj_formatado(cnpj) for cnpj in cnpjs]
+
+
+NUMEROS = "0123456789"
+LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+ORDEM_DA_MATRIZ = "0001"
+
+
+def _um_cnpj_gerado(alfanumerico: bool) -> str:
+    caracteres = NUMEROS + LETRAS if alfanumerico else NUMEROS
+    raiz = "".join(random.choice(caracteres) for _ in range(8))
+    return completar_digitos(raiz + ORDEM_DA_MATRIZ)
+
+
+def cnpj_gerar(quantidade: int | None = None, alfanumerico: bool = False) -> str | list[str]:
+    """CNPJs falsos com os dígitos certos, para teste: de matriz (0001) e sem pontuação.
+
+    Sem quantidade, devolve um texto; com quantidade, uma lista. alfanumerico=True
+    põe letras na raiz, como o CNPJ que a Receita dá desde julho de 2026. Um CNPJ
+    gerado pode, por acaso, ser o de uma empresa de verdade: não use em nada que
+    vá para fora. Para repetir os mesmos CNPJs, chame random.seed() antes.
+    """
+    if quantidade is None:
+        return _um_cnpj_gerado(alfanumerico)
+    return [_um_cnpj_gerado(alfanumerico) for _ in range(quantidade)]
 
 
 def completar_digitos(base: str) -> str:

@@ -43,8 +43,8 @@ Testar:
   Python).
 - **Uma fonte que falha não derruba as outras.** Cada parte (`cadastro`, `inscricoes`, `governo`, `sancoes`) tem
   seu próprio `try` (em `sancoes`, cada uma das duas fontes também); o motivo vai para `erros`, e o que faltou ou veio de fonte reserva vai para `avisos`.
-- **Lista pública enxuta**: `cnpj_valido`, `cnpj_formatar`, `empresa` e (só no R) `get_dividas_pgfn`, nome
-  escolhido pelo usuário. Função nova pública só se o usuário pedir.
+- **Lista pública enxuta**: `cnpj_valido`, `cnpj_formatar`, `cnpj_gerar`, `empresa` e (só no R)
+  `get_dividas_pgfn`, nome escolhido pelo usuário. Função nova pública só se o usuário pedir.
 - **Não gastar cota nem paciência dos sites.** CNPJ.ws público: 3 por minuto (o pacote espera 20 s).
   OpenCNPJ: 300 por minuto. Desenvolver com as respostas gravadas e consultar ao vivo no máximo uma vez.
 - **CRAN:** strings do código R só em ASCII, com `\u00e3` no lugar do acento (comentário e roxygen podem

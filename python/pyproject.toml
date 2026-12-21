@@ -1,6 +1,6 @@
 [project]
 name = "empresasbr"
-version = "0.1.0"
+version = "0.2.0"
 description = "Tudo o que se acha de graça pelo CNPJ: cadastro, sócios, inscrições estaduais, vendas ao governo e sanções"
 readme = "README.md"
 license = "MIT"

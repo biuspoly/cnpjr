@@ -6,6 +6,21 @@ test_that("v\u00e1rios CNPJs de uma vez", {
   expect_identical(cnpj_valido(character()), logical())
 })
 
+test_that("CNPJ gerado \u00e9 v\u00e1lido e de matriz", {
+  gerados = cnpj_gerar(50)
+  expect_length(gerados, 50)
+  expect_true(all(cnpj_valido(gerados)))
+  expect_true(all(substr(gerados, 9, 12) == "0001"))
+  expect_true(all(grepl("^[0-9]{14}$", gerados)))
+  expect_length(cnpj_gerar(), 1)
+})
+
+test_that("CNPJ gerado alfanum\u00e9rico", {
+  gerados = cnpj_gerar(50, alfanumerico = TRUE)
+  expect_true(all(cnpj_valido(gerados)))
+  expect_true(any(grepl("[A-Z]", substr(gerados, 1, 8))))
+})
+
 test_that("completar os d\u00edgitos bate com o exemplo da Receita", {
   expect_identical(completar_digitos("12ABC34501DE"), "12ABC34501DE35")
 })

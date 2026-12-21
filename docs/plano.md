@@ -1,11 +1,13 @@
 # Plano e fontes
 
-Estado em 21/12/2026, versão 0.1.0.
+Estado em 21/12/2026, versão 0.2.0.
 
 ## O que o pacote faz
 
 - `cnpj_valido()` e `cnpj_formatar()`: inclusive o CNPJ alfanumérico (IN RFB 2.229/2024, desde julho de
   2026). Cada caractere vale o código ASCII menos 48; pesos e regra do módulo 11 de sempre.
+- `cnpj_gerar()` (pedido do usuário em 21/12/2026, a partir da ideia do pybrdocs): CNPJs falsos de matriz,
+  com os dígitos certos, para teste. Sem semente própria: no R, `set.seed()`; no Python, `random.seed()`.
 - `empresa()`: cadastro (com código IBGE e situação especial), sócios, atividades, regime tributário,
   inscrições estaduais, fornecedor do governo federal, licitações ganhas e sanções, cada parte com sua fonte
   e seu tratamento de erro.

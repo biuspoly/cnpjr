@@ -29,6 +29,8 @@ cnpj_valido(c("00.000.000/0001-91", "12.ABC.345/01DE-35", "00000000000192"))
 #> [1]  TRUE  TRUE FALSE
 cnpj_formatar("12abc34501de35")
 #> [1] "12.ABC.345/01DE-35"
+cnpj_gerar(3)                          # CNPJs falsos, com os dígitos certos, para teste
+cnpj_gerar(alfanumerico = TRUE)        # com letras na raiz
 
 banco = empresa("00.000.000/0001-91")
 banco                      # resumo
@@ -49,7 +51,10 @@ empresa("00000000000191", partes = "governo", licitacoes_desde = "2025-01-01", l
 ```
 
 ```python
-from empresasbr import cnpj_valido, cnpj_formatar, empresa
+from empresasbr import cnpj_valido, cnpj_formatar, cnpj_gerar, empresa
+
+cnpj_gerar()      # um CNPJ falso, para teste
+cnpj_gerar(3)     # uma lista com três
 
 banco = empresa("00.000.000/0001-91")
 banco.cadastro.razao_social
