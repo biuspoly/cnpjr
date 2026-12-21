@@ -1,0 +1,25 @@
+{
+  "https://minhareceita.org/ZZZZZZZZ000191": {"arquivo": "minhareceita_zz0191.json", "status": 200},
+  "https://publica.cnpj.ws/cnpj/ZZZZZZZZ000191": {"arquivo": "cnpjws_zz0191.json", "status": 200},
+  "https://dadosabertos.compras.gov.br/modulo-fornecedor/1_consultarFornecedor?pagina=1&cnpj=ZZZZZZZZ000191&ativo=true": {"arquivo": "fornecedor_zz0191.json", "status": 200},
+  "https://dadosabertos.compras.gov.br/modulo-contratacoes/3_consultarResultadoItensContratacoes_PNCP_14133?pagina=1&tamanhoPagina=500&niFornecedor=ZZZZZZZZ000191&dataResultadoPncpInicial=2026-01-01&dataResultadoPncpFinal=2026-12-31": {"arquivo": "licitacoes_zz0191_p1.json", "status": 200},
+  "https://dadosabertos.compras.gov.br/modulo-contratacoes/3_consultarResultadoItensContratacoes_PNCP_14133?pagina=2&tamanhoPagina=500&niFornecedor=ZZZZZZZZ000191&dataResultadoPncpInicial=2026-01-01&dataResultadoPncpFinal=2026-12-31": {"arquivo": "licitacoes_zz0191_p2.json", "status": 200},
+
+  "https://minhareceita.org/ZZZZZZZZ000272": {"status": 500},
+  "https://api.opencnpj.org/ZZZZZZZZ000272": {"arquivo": "opencnpj_zz0272.json", "status": 200},
+  "https://publica.cnpj.ws/cnpj/ZZZZZZZZ000272": {"status": 404},
+  "https://dadosabertos.compras.gov.br/modulo-fornecedor/1_consultarFornecedor?pagina=1&cnpj=ZZZZZZZZ000272&ativo=true": {"arquivo": "nada_no_compras.json", "status": 200},
+  "https://dadosabertos.compras.gov.br/modulo-contratacoes/3_consultarResultadoItensContratacoes_PNCP_14133?pagina=1&tamanhoPagina=500&niFornecedor=ZZZZZZZZ000272&dataResultadoPncpInicial=2026-01-01&dataResultadoPncpFinal=2026-12-31": {"arquivo": "nada_no_compras.json", "status": 200},
+
+  "https://minhareceita.org/ZZZZZZZY000147": {"status": 404},
+  "https://api.opencnpj.org/ZZZZZZZY000147": {"status": 404},
+
+  "https://dadosabertos.pgfn.gov.br/": {"arquivo": "pgfn_indice.html", "status": 200},
+
+  "https://minhareceita.org/ZZZZZZZX000100": {"status": 500},
+  "https://api.opencnpj.org/ZZZZZZZX000100": {"status": 500},
+
+  "https://certidoes-apf.apps.tcu.gov.br/api/rest/publico/certidoes/ZZZZZZZZ000191?seEmitirPDF=false": {"arquivo": "tcu_zz0191.json", "status": 200},
+  "https://certidoes-apf.apps.tcu.gov.br/api/rest/publico/certidoes/ZZZZZZZY000147?seEmitirPDF=false": {"status": 500},
+  "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/areas-de-atuacao/cadastro_de_empregadores.csv": {"arquivo": "lista_suja.csv", "status": 200}
+}

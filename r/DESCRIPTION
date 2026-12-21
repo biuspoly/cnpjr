@@ -1,0 +1,32 @@
+Package: empresasbr
+Title: Tudo o Que Se Acha de Graca pelo CNPJ
+Version: 0.1.0
+Authors@R: person("Marlon", "Amaral", email = "marlonsouzapro@outlook.com", role = c("aut", "cre"))
+Description: Confere e formata o CNPJ (Cadastro Nacional da Pessoa Juridica),
+    inclusive o alfanumerico com letras, e reune numa consulta so o cadastro
+    da Receita Federal (dados abertos do CNPJ, pelas APIs publicas do 'Minha
+    Receita' <https://minhareceita.org> e do 'OpenCNPJ' <https://opencnpj.org>),
+    os socios, as atividades, as inscricoes estaduais (pelo 'CNPJ.ws'
+    publico) e as vendas ao governo federal (dados abertos
+    do 'Compras.gov.br' <https://dadosabertos.compras.gov.br>) e as sancoes
+    (consulta publica do Tribunal de Contas da Uniao e lista de empregadores
+    flagrados com trabalho escravo do Ministerio do Trabalho). Se uma fonte
+    falha, so aquela parte vem vazia, com o motivo. Os mesmos casos de teste
+    valem para a versao em Python.
+License: MIT + file LICENSE
+URL: https://github.com/biuspoly/empresasbr
+BugReports: https://github.com/biuspoly/empresasbr/issues
+Encoding: UTF-8
+Language: pt-BR
+Depends: R (>= 4.1.0)
+Imports:
+    httr2 (>= 1.0.0),
+    jsonlite,
+    stats,
+    utils
+Suggests:
+    testthat (>= 3.1.7),
+    withr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

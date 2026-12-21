@@ -1,0 +1,106 @@
+# empresasbr
+
+Tudo o que se acha de graça pelo CNPJ, em R e em Python, com a mesma resposta nos dois.
+
+- Confere e formata o CNPJ, inclusive o **CNPJ com letras** (alfanumérico), que a Receita dá desde julho de 2026.
+- Numa consulta só: cadastro da Receita Federal, sócios, atividades (CNAE), regime tributário, inscrições estaduais, cadastro de fornecedor do governo federal e itens ganhos em licitações.
+- Se uma fonte cai, só aquela parte vem vazia, com o motivo. O resto vem normalmente.
+- Dívida ativa da União (PGFN), pelos arquivos de dados abertos (só no R, por enquanto).
+- Sem captcha, sem login, sem chave. Nada é gravado em disco, fora os arquivos da PGFN, se você usar a função de dívidas.
+
+## Instalação
+
+```r
+# R
+remotes::install_github("biuspoly/empresasbr", subdir = "r")
+```
+
+```bash
+# Python
+pip install "git+https://github.com/biuspoly/empresasbr#subdirectory=python"
+```
+
+## Uso
+
+```r
+library(empresasbr)
+
+cnpj_valido(c("00.000.000/0001-91", "12.ABC.345/01DE-35", "00000000000192"))
+#> [1]  TRUE  TRUE FALSE
+cnpj_formatar("12abc34501de35")
+#> [1] "12.ABC.345/01DE-35"
+
+banco = empresa("00.000.000/0001-91")
+banco                      # resumo
+banco$cadastro             # uma linha: razão social, situação, porte, capital, endereço, Simples, MEI...
+banco$socios               # nome, tipo, qualificação, data de entrada, faixa etária
+banco$atividades           # CNAE principal e secundárias
+banco$regime_tributario    # ano e forma de tributação (lucro real, presumido...)
+banco$inscricoes_estaduais # UF, inscrição, ativa
+banco$governo              # fornecedor do governo federal: habilitado, linhas de fornecimento
+banco$licitacoes           # itens ganhos em licitações (Lei 14.133), do último ano
+banco$avisos; banco$erros  # o que faltou e por quê
+
+# só uma parte, ou outro período de licitações
+empresa("00000000000191", partes = "cadastro")
+empresa("00000000000191", partes = "governo", licitacoes_desde = "2025-01-01", licitacoes_ate = "2025-12-31")
+```
+
+```python
+from empresasbr import cnpj_valido, cnpj_formatar, empresa
+
+banco = empresa("00.000.000/0001-91")
+banco.cadastro.razao_social
+banco.socios[0].nome
+banco.licitacoes
+```
+
+Pela linha de comando: `python -m empresasbr 00000000000191`.
+
+### Dívida ativa da União (PGFN), só no R por enquanto
+
+A PGFN (Procuradoria-Geral da Fazenda Nacional) não tem consulta por CNPJ que um programa possa usar: publica, a cada trimestre, três arquivos com todas as dívidas. `get_dividas_pgfn()` baixa os arquivos, como o pacote PNADcIBGE faz com a PNAD, e procura os CNPJs lá dentro. A procura é feita no seu computador: os CNPJs não são enviados a lugar nenhum.
+
+```r
+get_dividas_pgfn("00.000.000/0001-91")                                # trimestre mais recente
+get_dividas_pgfn(cnpjs, ano = 2025, trimestre = 4)                    # outro trimestre
+get_dividas_pgfn(cnpjs, tipos = c("previdenciario", "fgts"))          # sem baixar o SIDA (1,4 GB)
+get_dividas_pgfn(cnpjs, pasta = "C:/pgfn")                            # guarda os arquivos para as próximas vezes
+get_dividas_pgfn(cnpjs, corresponsaveis = TRUE)                       # e quem mais responde pelas mesmas dívidas
+```
+
+Com `corresponsaveis = TRUE`, vêm também as pessoas e empresas que a PGFN responsabilizou pelas mesmas inscrições (sócios, administradores, grupo econômico), com CPF mascarado como a PGFN publica. Lê os arquivos duas vezes: leva quase o dobro do tempo.
+
+| Arquivo | Dívida | Tamanho | Tempo para procurar |
+|---|---|---|---|
+| `sida` | tributos federais (IRPJ, CSLL, PIS, Cofins...) | 1,4 GB | uns 7 minutos |
+| `previdenciario` | INSS | 80 MB | uns 25 segundos |
+| `fgts` | FGTS | 20 MB | uns 5 segundos |
+
+- Sem `pasta`, os arquivos ficam na pasta temporária do R e são apagados quando o R fecha; na mesma sessão, não baixa de novo.
+- Cada trimestre é uma foto das dívidas daquele momento (pode ter até 3 meses de atraso). Para o dia de hoje: site [Dívida Aberta](https://www.dividaaberta.pgfn.gov.br).
+- A dívida costuma estar no CNPJ da matriz: por padrão (`pela_raiz = TRUE`) a busca pega matriz e filiais.
+
+## De onde vêm os dados
+
+Tudo é consultado na hora; nada vem dentro do pacote.
+
+| Informação | Fonte | Observação |
+|---|---|---|
+| Cadastro, sócios, atividades, regime tributário | [Minha Receita](https://minhareceita.org) | lê os dados abertos do CNPJ que a Receita Federal publica todo mês |
+| O mesmo, quando o Minha Receita falha | [OpenCNPJ](https://opencnpj.org) | mesmos dados abertos; não traz o regime tributário |
+| Inscrições estaduais | CNPJ.ws público (publica.cnpj.ws) | 3 consultas por minuto |
+| Fornecedor do governo federal e licitações ganhas | [Compras.gov.br, dados abertos](https://dadosabertos.compras.gov.br) | só licitações da Lei 14.133 (as da lei antiga, 8.666, não entram) |
+| Dívida ativa da União (`get_dividas_pgfn()`) | [PGFN, dados abertos](https://dadosabertos.pgfn.gov.br) | arquivos trimestrais; a função baixa e procura dentro |
+
+- Os dados abertos da Receita saem uma vez por mês: mudança recente na empresa pode ainda não aparecer.
+- O CPF dos sócios vem mascarado na origem (`***123456**`).
+- Certidões (CND, FGTS), consulta do Simples e Sintegra pedem captcha: ficam de fora.
+
+## Boa conduta com os sites
+
+O pacote se identifica (`empresasbr/<versão>` e o endereço deste repositório), espera entre duas consultas ao mesmo site (20 s no CNPJ.ws, 1 s no Minha Receita e no Compras.gov.br, meio segundo no OpenCNPJ) e, quando um site recusa por limite de consultas, fica 10 minutos sem consultá-lo. A mesma consulta feita de novo na mesma sessão não volta à internet.
+
+## Licença
+
+MIT.

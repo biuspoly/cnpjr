@@ -1,0 +1,13 @@
+[
+  {"cnpj": "00.000.000/0001-91", "valido": true, "formatado": "00.000.000/0001-91"},
+  {"cnpj": "00000000000191", "valido": true, "formatado": "00.000.000/0001-91"},
+  {"cnpj": "12.ABC.345/01DE-35", "valido": true, "formatado": "12.ABC.345/01DE-35"},
+  {"cnpj": "12abc34501de35", "valido": true, "formatado": "12.ABC.345/01DE-35"},
+  {"cnpj": " ZZ.ZZZ.ZZZ/0001-91 ", "valido": true, "formatado": "ZZ.ZZZ.ZZZ/0001-91"},
+  {"cnpj": "ZZZZZZZZ000272", "valido": true, "formatado": "ZZ.ZZZ.ZZZ/0002-72"},
+  {"cnpj": "00000000000192", "valido": false, "formatado": "00.000.000/0001-92"},
+  {"cnpj": "00000000000000", "valido": false, "formatado": "00.000.000/0000-00"},
+  {"cnpj": "12ABC34501DEAB", "valido": false, "formatado": null},
+  {"cnpj": "1234", "valido": false, "formatado": null},
+  {"cnpj": "", "valido": false, "formatado": null}
+]

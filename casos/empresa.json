@@ -1,0 +1,161 @@
+[
+  {
+    "descricao": "tudo pelas fontes principais",
+    "cnpj": "ZZ.ZZZ.ZZZ/0001-91",
+    "partes": ["cadastro", "inscricoes", "governo", "sancoes"],
+    "licitacoes_desde": "2026-01-01",
+    "licitacoes_ate": "2026-12-31",
+    "cadastro": {
+      "cnpj": "ZZZZZZZZ000191", "razao_social": "ZZ COMÉRCIO DE PEÇAS DE TESTE LTDA", "nome_fantasia": "ZZ PECAS",
+      "matriz_ou_filial": "Matriz", "situacao": "Ativa", "data_situacao": "2019-03-04", "motivo_situacao": "SEM MOTIVO",
+      "situacao_especial": null, "data_situacao_especial": null, "data_abertura": "2019-03-04", "natureza_juridica": "Sociedade Empresária Limitada",
+      "porte": "Empresa de Pequeno Porte", "capital_social": 50000.5, "atividade_principal": "4530703",
+      "atividade_principal_descricao": "Comércio a varejo de peças e acessórios novos para veículos automotores",
+      "tipo_logradouro": "RUA", "logradouro": "DAS AMOSTRAS", "numero": "100", "complemento": "SALA 2",
+      "bairro": "CENTRO", "municipio": "SAO PAULO", "codigo_ibge": "3550308", "uf": "SP", "cep": "01000000", "telefone": "1130000000",
+      "email": "contato@zz-exemplo.invalid", "simples": true, "data_opcao_simples": "2019-03-04",
+      "data_exclusao_simples": null, "mei": false, "data_opcao_mei": null, "data_exclusao_mei": null,
+      "fonte": "Minha Receita"
+    },
+    "socios": [
+      {"nome": "FULANA ZZ DE TESTE", "tipo": "Pessoa Física", "qualificacao": "Sócio-Administrador",
+       "data_entrada": "2019-03-04", "faixa_etaria": "31 a 40 anos", "documento": "***000000**", "fonte": "Minha Receita"},
+      {"nome": "ZZ PARTICIPACOES INVENTADAS LTDA", "tipo": "Pessoa Jurídica", "qualificacao": "Sócio",
+       "data_entrada": "2020-01-15", "faixa_etaria": "Não se aplica", "documento": "ZZZZZZZW000158", "fonte": "Minha Receita"}
+    ],
+    "atividades": [
+      {"codigo": "4530703", "principal": true, "fonte": "Minha Receita"},
+      {"codigo": "0111301", "descricao": "Cultivo de arroz", "principal": false, "fonte": "Minha Receita"},
+      {"codigo": "4520001", "principal": false, "fonte": "Minha Receita"}
+    ],
+    "regime_tributario": [
+      {"ano": 2024, "forma": "LUCRO PRESUMIDO", "fonte": "Minha Receita"},
+      {"ano": 2025, "forma": "LUCRO REAL", "fonte": "Minha Receita"}
+    ],
+    "inscricoes_estaduais": [
+      {"uf": "SP", "inscricao": "000000000111", "ativa": true, "atualizado_em": "2025-10-10", "fonte": "CNPJ.ws"},
+      {"uf": "MG", "inscricao": "0000000000222", "ativa": false, "atualizado_em": "2024-05-02", "fonte": "CNPJ.ws"}
+    ],
+    "governo": {"habilitado": true, "porte": "Empresa de Pequeno Porte",
+                "linhas_fornecimento": "Peças para veículos; Manutenção de veículos", "fonte": "Compras.gov.br"},
+    "licitacoes": [
+      {"data_resultado": "2026-03-10", "orgao_cnpj": "ZZZZZZZY000147", "uf_orgao": "SP",
+       "contratacao_pncp": "ZZZZZZZY000147-1-000001/2026", "item": 1, "quantidade": 10.0, "valor_unitario": 25.5,
+       "valor_total": 255.0, "situacao": "Informado", "fonte": "Compras.gov.br"},
+      {"data_resultado": "2026-03-10", "item": 2, "valor_total": 1000.0},
+      {"data_resultado": "2026-08-21", "orgao_cnpj": "ZZZZZZZX000100", "uf_orgao": "MG", "item": 5,
+       "valor_total": 299.7, "situacao": "Cancelado"}
+    ],
+    "sancoes": [
+      {"lista": "Licitantes inidôneos (TCU)", "orgao": "TCU", "situacao": "Nada consta", "detalhe": null, "fonte": "TCU"},
+      {"lista": "Improbidade administrativa (CNIA)", "orgao": "CNJ", "situacao": null, "detalhe": null, "fonte": "TCU"},
+      {"lista": "Empresas inidôneas e suspensas (CEIS)", "orgao": "CGU", "situacao": "Consta",
+       "detalhe": "Suspensão temporária, ZZ PREFEITURA DE TESTE, até 31/12/2027", "fonte": "TCU"},
+      {"lista": "Empresas punidas (CNEP)", "orgao": "CGU", "situacao": "Nada consta", "detalhe": null, "fonte": "TCU"},
+      {"lista": "Trabalho escravo (lista suja)", "orgao": "Ministério do Trabalho", "situacao": "Consta",
+       "detalhe": "ZZ COMÉRCIO DE PEÇAS DE TESTE LTDA, CNPJ ZZ.ZZZ.ZZZ/0002-72; FAZENDA ZZ, ZONA RURAL, CIDADE INVENTADA/RJ; ação fiscal de 2024, 4 trabalhadores; decisão em 10/05/2025; no cadastro: 06/10/2025 a 05/02/2026, 19/08/2026",
+       "fonte": "Ministério do Trabalho"}
+    ],
+    "fontes": ["Minha Receita", "CNPJ.ws", "Compras.gov.br", "TCU", "Ministério do Trabalho"],
+    "erros": [],
+    "aviso_contem": ["Improbidade administrativa (CNIA): o sistema do CNJ estava fora do ar"],
+    "quantidade_de_avisos": 1
+  },
+  {
+    "descricao": "Minha Receita fora do ar: cadastro pelo OpenCNPJ",
+    "cnpj": "ZZZZZZZZ000272",
+    "partes": ["cadastro", "inscricoes", "governo"],
+    "licitacoes_desde": "2026-01-01",
+    "licitacoes_ate": "2026-12-31",
+    "cadastro": {
+      "cnpj": "ZZZZZZZZ000272", "nome_fantasia": null, "matriz_ou_filial": "Filial", "situacao": "Baixada",
+      "data_situacao": "2024-06-30", "motivo_situacao": "EXTINCAO POR ENCERRAMENTO LIQUIDACAO VOLUNTARIA",
+      "situacao_especial": "RECUPERACAO JUDICIAL", "data_situacao_especial": "2023-05-10",
+      "data_abertura": "2021-02-01", "porte": "Microempresa", "capital_social": 15000.5,
+      "atividade_principal": "4530703", "tipo_logradouro": "AVENIDA", "numero": null, "complemento": null,
+      "codigo_ibge": null, "uf": "RJ", "cep": "20000000", "telefone": "2130000002", "email": null, "simples": true,
+      "data_opcao_simples": "2021-02-01", "data_exclusao_simples": null, "mei": false, "data_opcao_mei": null,
+      "fonte": "OpenCNPJ"
+    },
+    "socios": [
+      {"nome": "FULANA ZZ DE TESTE", "tipo": "Pessoa Física", "data_entrada": "2021-02-01",
+       "faixa_etaria": "31 a 40 anos", "fonte": "OpenCNPJ"}
+    ],
+    "atividades": [
+      {"codigo": "4530703", "principal": true, "fonte": "OpenCNPJ"},
+      {"codigo": "0111301", "principal": false, "fonte": "OpenCNPJ"}
+    ],
+    "regime_tributario": [],
+    "inscricoes_estaduais": [],
+    "governo": null,
+    "licitacoes": [],
+    "sancoes": [],
+    "fontes": ["OpenCNPJ", "CNPJ.ws", "Compras.gov.br"],
+    "erros": [],
+    "aviso_contem": ["Minha Receita falhou", "cadastro veio do OpenCNPJ", "Regime tributário e código IBGE",
+                     "não encontrado no CNPJ.ws", "fornecedores ativos"],
+    "quantidade_de_avisos": 4
+  },
+  {
+    "descricao": "CNPJ que nenhuma fonte conhece",
+    "cnpj": "ZZZZZZZY000147",
+    "partes": ["cadastro"],
+    "licitacoes_desde": "2026-01-01",
+    "licitacoes_ate": "2026-12-31",
+    "cadastro": null,
+    "socios": [],
+    "atividades": [],
+    "regime_tributario": [],
+    "inscricoes_estaduais": [],
+    "governo": null,
+    "licitacoes": [],
+    "sancoes": [],
+    "fontes": [],
+    "erros": [],
+    "aviso_contem": ["não encontrado no cadastro da Receita"],
+    "quantidade_de_avisos": 1
+  },
+  {
+    "descricao": "as duas fontes do cadastro fora do ar",
+    "cnpj": "ZZZZZZZX000100",
+    "partes": ["cadastro"],
+    "licitacoes_desde": "2026-01-01",
+    "licitacoes_ate": "2026-12-31",
+    "cadastro": null,
+    "socios": [],
+    "atividades": [],
+    "regime_tributario": [],
+    "inscricoes_estaduais": [],
+    "governo": null,
+    "licitacoes": [],
+    "sancoes": [],
+    "fontes": [],
+    "erros": ["cadastro"],
+    "erro_contem": ["OpenCNPJ também falhou"],
+    "aviso_contem": [],
+    "quantidade_de_avisos": 0
+  },
+  {
+    "descricao": "sanções: TCU fora do ar, lista suja ainda vem",
+    "cnpj": "ZZZZZZZY000147",
+    "partes": ["sancoes"],
+    "licitacoes_desde": "2026-01-01",
+    "licitacoes_ate": "2026-12-31",
+    "cadastro": null,
+    "socios": [],
+    "atividades": [],
+    "regime_tributario": [],
+    "inscricoes_estaduais": [],
+    "governo": null,
+    "licitacoes": [],
+    "sancoes": [
+      {"lista": "Trabalho escravo (lista suja)", "orgao": "Ministério do Trabalho", "situacao": "Nada consta",
+       "detalhe": null, "fonte": "Ministério do Trabalho"}
+    ],
+    "fontes": ["Ministério do Trabalho"],
+    "erros": ["sancoes"],
+    "erro_contem": ["TCU: ", "HTTP 500"],
+    "aviso_contem": [],
+    "quantidade_de_avisos": 0
+  }
+]

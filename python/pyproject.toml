@@ -1,0 +1,41 @@
+[project]
+name = "empresasbr"
+version = "0.1.0"
+description = "Tudo o que se acha de graça pelo CNPJ: cadastro, sócios, inscrições estaduais, vendas ao governo e sanções"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Marlon Amaral", email = "marlonsouzapro@outlook.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27",
+]
+keywords = ["cnpj", "receita federal", "empresa", "brasil"]
+classifiers = [
+    "Natural Language :: Portuguese (Brazilian)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Repository = "https://github.com/biuspoly/empresasbr"
+Issues = "https://github.com/biuspoly/empresasbr/issues"
+
+[project.scripts]
+empresasbr = "empresasbr.__main__:principal"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/empresasbr"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
