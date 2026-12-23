@@ -1,4 +1,4 @@
-# empresasbr
+# cnpjr
 
 Tudo o que se acha de graça pelo CNPJ, em R e em Python, com a mesma resposta nos dois.
 
@@ -8,22 +8,27 @@ Tudo o que se acha de graça pelo CNPJ, em R e em Python, com a mesma resposta n
 - Dívida ativa da União (PGFN), pelos arquivos de dados abertos (só no R, por enquanto).
 - Sem captcha, sem login, sem chave. Nada é gravado em disco, fora os arquivos da PGFN, se você usar a função de dívidas.
 
+Até a versão 0.1.0, o pacote se chamava `empresasbr`. O nome mudou porque já existe outro `empresasbr` no R-universe, de outro autor, que é um pacote diferente: ele trabalha com a base inteira da Receita.
+
 ## Instalação
 
 ```r
-# R
-remotes::install_github("biuspoly/empresasbr", subdir = "r")
+# R, pelo R-universe (o pacote já compilado)
+install.packages("cnpjr", repos = c("https://biuspoly.r-universe.dev", "https://cloud.r-project.org"))
+
+# ou direto do GitHub
+remotes::install_github("biuspoly/cnpjr", subdir = "r")
 ```
 
 ```bash
 # Python
-pip install "git+https://github.com/biuspoly/empresasbr#subdirectory=python"
+pip install "git+https://github.com/biuspoly/cnpjr#subdirectory=python"
 ```
 
 ## Uso
 
 ```r
-library(empresasbr)
+library(cnpjr)
 
 cnpj_valido(c("00.000.000/0001-91", "12.ABC.345/01DE-35", "00000000000192"))
 #> [1]  TRUE  TRUE FALSE
@@ -51,7 +56,7 @@ empresa("00000000000191", partes = "governo", licitacoes_desde = "2025-01-01", l
 ```
 
 ```python
-from empresasbr import cnpj_valido, cnpj_formatar, cnpj_gerar, empresa
+from cnpjr import cnpj_valido, cnpj_formatar, cnpj_gerar, empresa
 
 cnpj_gerar()      # um CNPJ falso, para teste
 cnpj_gerar(3)     # uma lista com três
@@ -77,7 +82,7 @@ banco.sancoes
 
 As quatro primeiras vêm da consulta pública do TCU, que confere cada lista na hora. A lista suja é um arquivo que o Ministério do Trabalho atualiza duas vezes por ano; a busca é pela raiz do CNPJ, porque a lista traz o estabelecimento fiscalizado, que pode ser uma filial.
 
-Pela linha de comando: `python -m empresasbr 00000000000191`.
+Pela linha de comando: `python -m cnpjr 00000000000191`.
 
 ### Dívida ativa da União (PGFN), só no R por enquanto
 
@@ -123,7 +128,7 @@ Tudo é consultado na hora; nada vem dentro do pacote.
 
 ## Boa conduta com os sites
 
-O pacote se identifica (`empresasbr/<versão>` e o endereço deste repositório), espera entre duas consultas ao mesmo site (20 s no CNPJ.ws; 1 s no Minha Receita, no Compras.gov.br, no TCU e no gov.br; meio segundo no OpenCNPJ) e, quando um site recusa por limite de consultas, fica 10 minutos sem consultá-lo. A mesma consulta feita de novo na mesma sessão não volta à internet.
+O pacote se identifica (`cnpjr/<versão>` e o endereço deste repositório), espera entre duas consultas ao mesmo site (20 s no CNPJ.ws; 1 s no Minha Receita, no Compras.gov.br, no TCU e no gov.br; meio segundo no OpenCNPJ) e, quando um site recusa por limite de consultas, fica 10 minutos sem consultá-lo. A mesma consulta feita de novo na mesma sessão não volta à internet.
 
 ## Licença
 

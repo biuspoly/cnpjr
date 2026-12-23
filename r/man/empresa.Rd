@@ -18,7 +18,7 @@ estaduais), \code{"governo"} (fornecedor e licitações do governo federal) e
 (\code{Date} ou texto \code{"AAAA-MM-DD"}). Padrão: o último ano.}
 }
 \value{
-Uma lista da classe \code{empresasbr_empresa} com \code{cnpj}, \code{cadastro}
+Uma lista da classe \code{cnpjr_empresa} com \code{cnpj}, \code{cadastro}
 (uma linha, ou \code{NULL} se o CNPJ não foi encontrado), \code{socios},
 \code{atividades}, \code{regime_tributario}, \code{inscricoes_estaduais}, \code{governo}
 (uma linha, ou \code{NULL} se não é fornecedor), \code{licitacoes}, \code{sancoes} (uma

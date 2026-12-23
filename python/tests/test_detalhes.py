@@ -4,10 +4,10 @@ from datetime import date
 
 import pytest
 
-from empresasbr import cnpj_formatar, cnpj_gerar, cnpj_valido, empresa, sancoes
-from empresasbr.cnpj import completar_digitos
-from empresasbr.limpeza import numero_brasileiro
-from empresasbr.rede import ErroDeConsulta, Resposta, RespostaNaoGravada
+from cnpjr import cnpj_formatar, cnpj_gerar, cnpj_valido, empresa, sancoes
+from cnpjr.cnpj import completar_digitos
+from cnpjr.limpeza import numero_brasileiro
+from cnpjr.rede import ErroDeConsulta, Resposta, RespostaNaoGravada
 
 
 def test_listas():

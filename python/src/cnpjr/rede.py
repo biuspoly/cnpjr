@@ -3,7 +3,7 @@
 O robô se identifica, espera entre duas consultas ao mesmo site e para de
 consultar um site que recusou. Nada é gravado em disco: a mesma consulta feita
 de novo na mesma sessão sai da memória, e some quando o Python fecha. Nos
-testes, as respostas vêm de arquivos (variável EMPRESASBR_RESPOSTAS_GRAVADAS),
+testes, as respostas vêm de arquivos (variável CNPJR_RESPOSTAS_GRAVADAS),
 achados pelo indice.json da pasta, que liga cada endereço ao arquivo e ao status.
 """
 
@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 import httpx
 
 VERSAO = "0.1.0"
-ROBO = f"empresasbr/{VERSAO} (+https://github.com/biuspoly/empresasbr)"
+ROBO = f"cnpjr/{VERSAO} (+https://github.com/biuspoly/cnpjr)"
 SEGUNDOS_ENTRE_CONSULTAS_AO_MESMO_SITE = {
     "minhareceita.org": 1.0,
     # O OpenCNPJ aceita 300 por minuto.
@@ -66,7 +66,7 @@ def baixar(endereco: str, codificacao: str = "utf-8") -> Resposta:
 
     codificacao: como o site escreve o texto (a lista suja do Ministério do Trabalho vem em latin-1).
     """
-    pasta_gravadas = os.environ.get("EMPRESASBR_RESPOSTAS_GRAVADAS", "")
+    pasta_gravadas = os.environ.get("CNPJR_RESPOSTAS_GRAVADAS", "")
     if pasta_gravadas:
         return _resposta_gravada(Path(pasta_gravadas), endereco, codificacao)
 

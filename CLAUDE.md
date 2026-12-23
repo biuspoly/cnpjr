@@ -1,4 +1,4 @@
-# empresasbr
+# cnpjr
 
 Pacotes de dados de empresa brasileira, **um em R e um em Python, com o mesmo comportamento**: tudo o que se
 acha de graça pelo CNPJ (cadastro da Receita, sócios, atividades, regime tributário, inscrições estaduais,
@@ -16,7 +16,7 @@ a fonte; `r/tests/testthat/casos` é cópia. Mudou `casos/`, o `README.md` ou a 
 
 Testar:
 - Python: `cd python && uv run pytest && uv run ruff check src tests ../ferramentas`
-- R: `R CMD build r` e `R CMD check --as-cran --no-manual empresasbr_*.tar.gz` (sem LaTeX nesta máquina);
+- R: `R CMD build r` e `R CMD check --as-cran --no-manual cnpjr_*.tar.gz` (sem LaTeX nesta máquina);
   antes, `roxygen2::roxygenise()` dentro de `r/` se mudou documentação ou export.
 
 ## Regras
@@ -31,7 +31,7 @@ Testar:
   e nomes inventados; nenhuma pessoa real. Conferência ao vivo só com o CNPJ do Banco do Brasil
   (00.000.000/0001-91), que é o exemplo de toda documentação.
 - **R e Python dão a mesma resposta.** Mesmos nomes de função, mesmos casos em `casos/*.json`.
-- **Toda documentação diz de onde vem o dado**: a seção "De onde vêm os dados" do README e do `?empresasbr`,
+- **Toda documentação diz de onde vem o dado**: a seção "De onde vêm os dados" do README e do `?cnpjr`,
   e a coluna `fonte` em todo resultado. Fonte nova = linha nova nas duas e em `docs/plano.md`.
 - **Nunca contornar Cloudflare, captcha, login ou bloqueio**, nem com navegador sem tela, nem procurando API
   escondida no JavaScript do site. Respeitar o `robots.txt` (por isso a BrasilAPI ficou de fora).

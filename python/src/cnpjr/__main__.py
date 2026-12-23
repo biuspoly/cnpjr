@@ -1,4 +1,4 @@
-"""Consulta pela linha de comando: python -m empresasbr CNPJ [CNPJ ...]
+"""Consulta pela linha de comando: python -m cnpjr CNPJ [CNPJ ...]
 
 Mostra o cadastro, os sócios, as atividades, as inscrições estaduais, as
 vendas ao governo federal e as sanções de cada CNPJ, com a fonte de cada parte.
@@ -83,7 +83,7 @@ def em_reais(valor) -> str:
 def principal() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    leitor = argparse.ArgumentParser(prog="empresasbr", description=__doc__.splitlines()[0])
+    leitor = argparse.ArgumentParser(prog="cnpjr", description=__doc__.splitlines()[0])
     leitor.add_argument("cnpjs", nargs="*", help="um ou mais CNPJs")
     argumentos = leitor.parse_args()
     cnpjs = argumentos.cnpjs or input("CNPJ: ").split()

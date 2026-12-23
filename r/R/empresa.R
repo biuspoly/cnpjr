@@ -29,7 +29,7 @@ SOCIOS_MOSTRADOS = 10
 #'   `"sancoes"` (TCU, CGU, CNJ e lista suja do trabalho escravo).
 #' @param licitacoes_desde,licitacoes_ate Período das licitações ganhas
 #'   (`Date` ou texto `"AAAA-MM-DD"`). Padrão: o último ano.
-#' @return Uma lista da classe `empresasbr_empresa` com `cnpj`, `cadastro`
+#' @return Uma lista da classe `cnpjr_empresa` com `cnpj`, `cadastro`
 #'   (uma linha, ou `NULL` se o CNPJ não foi encontrado), `socios`,
 #'   `atividades`, `regime_tributario`, `inscricoes_estaduais`, `governo`
 #'   (uma linha, ou `NULL` se não é fornecedor), `licitacoes`, `sancoes` (uma
@@ -143,7 +143,7 @@ empresa = function(cnpj, partes = PARTES, licitacoes_desde = NULL, licitacoes_at
     }
   }
 
-  structure(resposta, class = "empresasbr_empresa")
+  structure(resposta, class = "cnpjr_empresa")
 }
 
 # Uma parte que quebra não derruba as outras: o erro vira valor.
@@ -152,7 +152,7 @@ tentar = function(expressao) {
 }
 
 #' @export
-print.empresasbr_empresa = function(x, ...) {
+print.cnpjr_empresa = function(x, ...) {
   cat("=== ", cnpj_formatar(x$cnpj), "\n", sep = "")
   cadastro = x$cadastro
   if (!is.null(cadastro)) {

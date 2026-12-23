@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 from conftest import ler_casos
 
-from empresasbr import cnpj_formatar, cnpj_valido, empresa
+from cnpjr import cnpj_formatar, cnpj_valido, empresa
 
 
 @pytest.mark.parametrize("caso", ler_casos("cnpj.json"), ids=lambda caso: repr(caso["cnpj"]))

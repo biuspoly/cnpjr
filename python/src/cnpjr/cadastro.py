@@ -2,7 +2,7 @@
 
 As duas leem o mesmo arquivo público que a Receita solta todo mês (dados
 abertos do CNPJ), então a resposta é a mesma, só muda o formato. O que sai
-daqui já vem no formato do empresasbr, qualquer que seja a fonte.
+daqui já vem no formato do cnpjr, qualquer que seja a fonte.
 """
 
 from __future__ import annotations

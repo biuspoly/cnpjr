@@ -13,4 +13,4 @@ def ler_casos(nome_do_arquivo: str) -> list[dict]:
 @pytest.fixture(autouse=True)
 def sem_internet(monkeypatch):
     """Os testes nunca vão à rede: leem casos/respostas."""
-    monkeypatch.setenv("EMPRESASBR_RESPOSTAS_GRAVADAS", str(PASTA_DOS_CASOS / "respostas"))
+    monkeypatch.setenv("CNPJR_RESPOSTAS_GRAVADAS", str(PASTA_DOS_CASOS / "respostas"))

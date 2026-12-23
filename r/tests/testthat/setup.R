@@ -1,6 +1,6 @@
 # Os testes nunca vão à rede: leem casos/respostas.
 withr::local_envvar(
-  EMPRESASBR_RESPOSTAS_GRAVADAS = normalizePath(testthat::test_path("casos", "respostas")),
+  CNPJR_RESPOSTAS_GRAVADAS = normalizePath(testthat::test_path("casos", "respostas")),
   .local_envir = testthat::teardown_env()
 )
 

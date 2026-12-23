@@ -2,7 +2,7 @@
 #
 # As duas leem o mesmo arquivo público que a Receita solta todo mês (dados
 # abertos do CNPJ), então a resposta é a mesma, só muda o formato. O que sai
-# daqui já vem no formato do empresasbr, qualquer que seja a fonte.
+# daqui já vem no formato do cnpjr, qualquer que seja a fonte.
 
 ENDERECO_MINHA_RECEITA = "https://minhareceita.org/"
 ENDERECO_OPENCNPJ = "https://api.opencnpj.org/"
@@ -26,8 +26,8 @@ regime_vazio = function() {
 # NULL quando nenhuma das duas fontes conhece o CNPJ. Erro quando as duas falharam.
 # Os avisos voltam junto (o R não muda a lista de quem chamou).
 consultar_cadastro = function(cnpj) {
-  resposta = tryCatch(baixar(paste0(ENDERECO_MINHA_RECEITA, cnpj)), empresasbr_erro_consulta = function(erro) erro)
-  if (inherits(resposta, "empresasbr_erro_consulta")) {
+  resposta = tryCatch(baixar(paste0(ENDERECO_MINHA_RECEITA, cnpj)), cnpjr_erro_consulta = function(erro) erro)
+  if (inherits(resposta, "cnpjr_erro_consulta")) {
     return(pelo_opencnpj(cnpj, paste0("Minha Receita falhou (", conditionMessage(resposta), ")")))
   }
   if (resposta$status == 404L) {
@@ -40,8 +40,8 @@ consultar_cadastro = function(cnpj) {
 
 pelo_opencnpj = function(cnpj, o_que_houve_na_minha_receita) {
   minha_receita_disse_404 = grepl("n\u00e3o encontrado", o_que_houve_na_minha_receita, fixed = TRUE)
-  resposta = tryCatch(baixar(paste0(ENDERECO_OPENCNPJ, cnpj)), empresasbr_erro_consulta = function(erro) erro)
-  if (inherits(resposta, "empresasbr_erro_consulta")) {
+  resposta = tryCatch(baixar(paste0(ENDERECO_OPENCNPJ, cnpj)), cnpjr_erro_consulta = function(erro) erro)
+  if (inherits(resposta, "cnpjr_erro_consulta")) {
     if (minha_receita_disse_404) {
       aviso = paste0(o_que_houve_na_minha_receita, "; o OpenCNPJ falhou (", conditionMessage(resposta), ")")
       return(list(resultado = NULL, avisos = aviso))

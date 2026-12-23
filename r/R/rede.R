@@ -2,7 +2,7 @@
 # duas consultas ao mesmo site e para de consultar um site que recusou. Nada é
 # gravado em disco: a mesma consulta feita de novo na mesma sessão sai da
 # memória, e some quando o R fecha. Nos testes, as respostas vêm de arquivos
-# (variável EMPRESASBR_RESPOSTAS_GRAVADAS), achados pelo indice.json da pasta,
+# (variável CNPJR_RESPOSTAS_GRAVADAS), achados pelo indice.json da pasta,
 # que liga cada endereço ao arquivo e ao status.
 
 SEGUNDOS_ENTRE_CONSULTAS_AO_MESMO_SITE = c(
@@ -28,12 +28,12 @@ estado_da_rede$ultima_consulta = list()
 estado_da_rede$pausado_ate = list()
 
 robo = function() {
-  paste0("empresasbr/", utils::packageVersion("empresasbr"), " (+https://github.com/biuspoly/empresasbr)")
+  paste0("cnpjr/", utils::packageVersion("cnpjr"), " (+https://github.com/biuspoly/cnpjr)")
 }
 
 erro_de_consulta = function(mensagem, classe = NULL) {
   structure(
-    class = c(classe, "empresasbr_erro_consulta", "error", "condition"),
+    class = c(classe, "cnpjr_erro_consulta", "error", "condition"),
     list(message = mensagem, call = NULL)
   )
 }
@@ -51,7 +51,7 @@ ler_texto = function(arquivo, codificacao = "UTF-8") {
 # codificacao: como o site escreve o texto (a lista suja do Ministério do
 # Trabalho vem em latin1).
 baixar = function(endereco, codificacao = "UTF-8") {
-  pasta_gravadas = Sys.getenv("EMPRESASBR_RESPOSTAS_GRAVADAS")
+  pasta_gravadas = Sys.getenv("CNPJR_RESPOSTAS_GRAVADAS")
   if (pasta_gravadas != "") {
     return(resposta_gravada(pasta_gravadas, endereco, codificacao))
   }
@@ -102,7 +102,7 @@ resposta_gravada = function(pasta, endereco, codificacao = "UTF-8") {
   indice = jsonlite::fromJSON(file.path(pasta, NOME_DO_INDICE), simplifyVector = FALSE)
   gravada = indice[[endereco]]
   if (is.null(gravada)) {
-    stop(erro_de_consulta(paste0("Resposta n\u00e3o gravada para ", endereco), "empresasbr_resposta_nao_gravada"))
+    stop(erro_de_consulta(paste0("Resposta n\u00e3o gravada para ", endereco), "cnpjr_resposta_nao_gravada"))
   }
   texto = ""
   if (!is.null(gravada$arquivo)) {

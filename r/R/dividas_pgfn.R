@@ -101,7 +101,7 @@ get_dividas_pgfn = function(cnpjs, ano = NULL, trimestre = NULL, tipos = c("sida
                 paste(names(ARQUIVO_DO_TIPO_DE_DIVIDA), collapse = ", ")), call. = FALSE)
   }
   if (is.null(pasta)) {
-    pasta = file.path(tempdir(), "empresasbr_pgfn")
+    pasta = file.path(tempdir(), "cnpjr_pgfn")
   }
 
   nome_do_trimestre = escolher_trimestre(ano, trimestre, pasta)
@@ -184,8 +184,8 @@ baixar_arquivo = function(endereco, destino) {
   if (file.exists(destino)) {
     return(invisible(destino))
   }
-  if (Sys.getenv("EMPRESASBR_RESPOSTAS_GRAVADAS") != "") {
-    stop(erro_de_consulta(paste0("Arquivo n\u00e3o gravado para ", endereco), "empresasbr_resposta_nao_gravada"))
+  if (Sys.getenv("CNPJR_RESPOSTAS_GRAVADAS") != "") {
+    stop(erro_de_consulta(paste0("Arquivo n\u00e3o gravado para ", endereco), "cnpjr_resposta_nao_gravada"))
   }
   dir.create(dirname(destino), recursive = TRUE, showWarnings = FALSE)
   parcial = paste0(destino, ".parcial")

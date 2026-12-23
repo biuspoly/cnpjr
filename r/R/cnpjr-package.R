@@ -1,4 +1,4 @@
-#' empresasbr: tudo o que se acha de graça pelo CNPJ
+#' cnpjr: tudo o que se acha de graça pelo CNPJ
 #'
 #' Confere e formata o CNPJ (inclusive o alfanumérico, com letras) e reúne,
 #' numa consulta só, o cadastro da Receita Federal, os sócios, as atividades,
@@ -28,7 +28,7 @@
 #' novo na mesma sessão do R não volta à internet.
 #'
 #' @section Boa conduta com os sites:
-#' O pacote se identifica (`empresasbr/<versão>` e o endereço do
+#' O pacote se identifica (`cnpjr/<versão>` e o endereço do
 #' repositório), espera entre duas consultas ao mesmo site (20 segundos no
 #' CNPJ.ws, que aceita 3 por minuto; 1 segundo no Minha Receita, no
 #' Compras.gov.br, no TCU e no gov.br; meio segundo no OpenCNPJ) e, quando um
@@ -37,7 +37,7 @@
 #' por login.
 #'
 #' @section Variáveis de ambiente:
-#' - `EMPRESASBR_RESPOSTAS_GRAVADAS`: usada pelos testes, lê as respostas de
+#' - `CNPJR_RESPOSTAS_GRAVADAS`: usada pelos testes, lê as respostas de
 #'   uma pasta em vez de ir à internet.
 #'
 #' @keywords internal

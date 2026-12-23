@@ -1,4 +1,4 @@
-Package: empresasbr
+Package: cnpjr
 Title: Tudo o Que Se Acha de Graca pelo CNPJ
 Version: 0.2.0
 Authors@R: person("Marlon", "Amaral", email = "marlonsouzapro@outlook.com", role = c("aut", "cre"))
@@ -14,8 +14,8 @@ Description: Confere, formata e gera (para teste) o CNPJ (Cadastro Nacional da
     falha, so aquela parte vem vazia, com o motivo. Os mesmos casos de teste
     valem para a versao em Python.
 License: MIT + file LICENSE
-URL: https://github.com/biuspoly/empresasbr
-BugReports: https://github.com/biuspoly/empresasbr/issues
+URL: https://github.com/biuspoly/cnpjr
+BugReports: https://github.com/biuspoly/cnpjr/issues
 Encoding: UTF-8
 Language: pt-BR
 Depends: R (>= 4.1.0)

@@ -1,4 +1,4 @@
 library(testthat)
-library(empresasbr)
+library(cnpjr)
 
-test_check("empresasbr")
+test_check("cnpjr")
